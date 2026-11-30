@@ -37,7 +37,7 @@
             <label for="book-title">Book Title</label>
             <input type="text" id="book-title" placeholder="e.g. Great Expectations" required>
           </div>
-          <div class="form-group">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          <div class="form-group">
             <label for="book-author">Author</label>
             <input type="text" id="book-author" placeholder="e.g. Charles Dickens" required>
           </div>
@@ -48,6 +48,14 @@
           <div class="form-group">
             <label for="book-copies">Copies Available</label>
             <input type="number" id="book-copies" min="1" value="1" required>
+          </div>
+                    <div class="form-group">
+            <label for="book-priority">Priority</label>
+            <select id="book-priority" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
           </div>
           <button type="submit" class="btn btn-primary">Add Book</button>
         </form>
@@ -94,6 +102,7 @@
                 <th>Author</th>
                 <th>ISBN</th>
                 <th>Available Copies</th>
+                <th>Priority</th>
                 <th>Action</th>
               </tr>
             </thead>
