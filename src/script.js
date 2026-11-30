@@ -1,8 +1,8 @@
 // Initial Mock Data
 let books = [
-  { id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', isbn: '978-0061120084', copies: 3 },
-  { id: 2, title: '1984', author: 'George Orwell', isbn: '978-0451524935', copies: 2 },
-  { id: 3, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', isbn: '978-0743273565', copies: 1 }
+  { id: 1, title: 'To Kill a Mockingbird', author: 'Harper Lee', isbn: '978-0061120084', copies: 3, priority: 'High' },
+  { id: 2, title: '1984', author: 'George Orwell', isbn: '978-0451524935', copies: 2,  priority: 'Medium' },
+  { id: 3, title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', isbn: '978-0743273565', copies: 1,priority: 'Low' }
 ];
 
 let loans = [
@@ -35,7 +35,7 @@ function renderBooks(filterText = '') {
   );
 
   if (filteredBooks.length === 0) {
-    booksList.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8;">No books found</td></tr>`;
+    booksList.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">No books found</td></tr>`;
     return;
   }
 
@@ -46,6 +46,8 @@ function renderBooks(filterText = '') {
       <td>${book.author}</td>
       <td>${book.isbn}</td>
       <td><span class="badge ${book.copies > 0 ? 'badge-returned' : 'badge-borrowed'}">${book.copies} available</span></td>
+      <td><span class="priority priority-${book.priority.toLowerCase()}">${book.priority}</span></td>
+      
       <td>
         <button onclick="removeBook(${book.id})" class="btn btn-danger">Remove</button>
       </td>
@@ -62,13 +64,20 @@ addBookForm.addEventListener('submit', (e) => {
   const author = document.getElementById('book-author').value;
   const isbn = document.getElementById('book-isbn').value;
   const copies = parseInt(document.getElementById('book-copies').value);
+ const priority = document.getElementById('book-priority').value;
 
+  const VALID_PRIORITIES = ['High', 'Medium', 'Low'];
+  if (!VALID_PRIORITIES.includes(priority)) {
+    alert('Invalid priority. Choose High, Medium or Low.');
+    return;
+  }
   const newBook = {
     id: Date.now(),
     title,
     author,
     isbn,
-    copies
+    copies,
+    priority
   };
 
   books.push(newBook);

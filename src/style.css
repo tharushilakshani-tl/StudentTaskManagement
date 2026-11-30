@@ -278,3 +278,25 @@ body {
     background-color: #fce8e6;
     color: #c5221f;
 }
+/* Priority Badges */
+.priority {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.priority-high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority-medium {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.priority-low {
+  background-color: #dcfce7;
+  color: #15803d;
+}
