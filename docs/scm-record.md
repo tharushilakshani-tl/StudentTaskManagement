@@ -1,3 +1,4 @@
+ Updated upstream
 # Software Configuration Management Record
 
 ## Project Details
@@ -61,3 +62,12 @@ After merging CR-02 UI updates into the main branch, the application was tested.
 - Existing functionality: PASS
 
 Overall: PASS
+
+Branching Strategy 
+main: 
+Stable integrated version. 
+feature/CR-02-ui: 
+UI development. 
+feature/CR-03-validation: 
+Validation development
+ Stashed changes
