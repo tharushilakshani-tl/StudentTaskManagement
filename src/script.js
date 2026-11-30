@@ -66,7 +66,10 @@ addBookForm.addEventListener('submit', (e) => {
   const copies = parseInt(document.getElementById('book-copies').value);
  const priority = document.getElementById('book-priority').value;
 
-  const VALID_PRIORITIES = ['High', 'Medium', 'Low'];
+  
+  function isValidPriority(priority) {
+  return VALID_PRIORITIES.includes(priority);
+}
   if (!VALID_PRIORITIES.includes(priority)) {
     alert('Invalid priority. Choose High, Medium or Low.');
     return;

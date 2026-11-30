@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Priority Tests</title></head>
+<body>
+  <h1>Priority Validation Tests</h1>
+  <ul id="results"></ul>
+
+  <script>
+    const VALID_PRIORITIES = ['High', 'Medium', 'Low'];
+    function isValidPriority(priority) {
+      return VALID_PRIORITIES.includes(priority);
+    }
+
+    const tests = [
+      { input: 'High',   expected: true  },
+      { input: 'Medium', expected: true  },
+      { input: 'Low',    expected: true  },
+      { input: 'Banana', expected: false },
+      { input: '',       expected: false },
+      { input: 'high',   expected: false },
+      { input: null,     expected: false }
+    ];
+
+    const results = document.getElementById('results');
+    tests.forEach(t => {
+      const actual = isValidPriority(t.input);
+      const pass = actual === t.expected;
+      const li = document.createElement('li');
+      li.textContent = `Input: ${JSON.stringify(t.input)} -> ${pass ? 'PASS' : 'FAIL'}`;
+      li.style.color = pass ? 'green' : 'red';
+      results.appendChild(li);
+    });
+  </script>
+</body>
+</html>
